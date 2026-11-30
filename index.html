@@ -26,8 +26,42 @@
         "address": { "@type": "PostalAddress", "addressLocality": "Adrogué", "addressRegion": "Buenos Aires", "addressCountry": "AR" }
       }
     </script>
+    <!-- Loader de marca: CSS puro, solo la primera visita de la sesión y nunca con «reducir movimiento» (1,75 s).
+         Tres pinceladas de su paleta, el nombre y la cortina sube con borde de pincel. La web carga debajo. -->
+    <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('fp-loader')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.loader='visto'}else{d.dataset.loader='activo';sessionStorage.setItem('fp-loader','1');setTimeout(function(){d.dataset.loader='visto'},1800)}}catch(e){}})()</script>
+    <style>
+      .loader{display:none}
+      html[data-loader=activo] .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#fbf7f1;color:#1f1a17;animation:loader-sube 700ms cubic-bezier(.76,0,.24,1) 1050ms forwards}
+      html[data-loader=activo]{overflow:hidden}
+      .loader-centro{display:grid;justify-items:center;gap:10px;text-align:center;animation:loader-centro-sale 380ms cubic-bezier(.22,1,.36,1) 950ms forwards}
+      .loader-pinceladas{width:150px;height:auto;margin-bottom:6px;overflow:visible}
+      .loader-pinceladas path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:loader-pincel 520ms cubic-bezier(.65,0,.35,1) forwards}
+      .loader-p1{stroke:#e2603f;stroke-width:9;animation-delay:80ms!important}
+      .loader-p2{stroke:#4a2c7a;stroke-width:7;animation-delay:240ms!important}
+      .loader-p3{stroke:#7aa33a;stroke-width:5;animation-delay:400ms!important}
+      .loader-nombre{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:2.4rem;line-height:1;animation:loader-entra 600ms cubic-bezier(.22,1,.36,1) 250ms both}
+      .loader-sub{font-family:Jost,system-ui,sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#5e554e;animation:loader-entra 600ms cubic-bezier(.22,1,.36,1) 350ms both}
+      .loader-borde{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:46px;fill:#fbf7f1}
+      @keyframes loader-pincel{to{stroke-dashoffset:0}}
+      @keyframes loader-entra{from{opacity:0;transform:translateY(12px)}}
+      @keyframes loader-centro-sale{to{opacity:0;transform:translateY(-20px)}}
+      @keyframes loader-sube{to{transform:translateY(-110%);visibility:hidden}}
+      @media (prefers-reduced-motion:reduce){html[data-loader=activo] .loader{display:none}html[data-loader=activo]{overflow:auto}}
+    </style>
   </head>
   <body>
+    <div class="loader" aria-hidden="true">
+      <div class="loader-centro">
+        <svg class="loader-pinceladas" viewBox="0 0 150 60">
+          <path class="loader-p1" d="M10 16 C 45 6, 95 24, 140 12" pathLength="1" />
+          <path class="loader-p2" d="M18 32 C 55 40, 90 22, 132 34" pathLength="1" />
+          <path class="loader-p3" d="M30 48 C 60 42, 92 54, 120 46" pathLength="1" />
+        </svg>
+        <span class="loader-nombre">Florencia Passini</span>
+        <span class="loader-sub">Pintora · Adrogué, Buenos Aires</span>
+      </div>
+      <svg class="loader-borde" viewBox="0 0 1440 46" preserveAspectRatio="none"><path d="M0 0H1440V20C1380 34 1330 14 1270 26S1150 40 1080 22 960 30 900 18 780 38 700 24 580 12 520 28 400 40 330 22 210 14 150 30 40 36 0 22Z" /></svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

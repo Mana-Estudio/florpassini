@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ARTWORKS, findArtwork } from '../data/artworks';
@@ -28,6 +28,9 @@ const SLIDE_MS = 6500;
 export const HomeView: React.FC = () => {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
+  // Si el loader de marca está en pantalla (index.html), el primer texto del hero espera a que salga
+  const retardo = useRef(typeof document !== 'undefined' && document.documentElement.dataset.loader === 'activo' ? 1.15 : 0);
+  useEffect(() => { retardo.current = 0; }, []);
   const [paused, setPaused] = useState(false);
   const slide = HERO[i];
 
@@ -86,7 +89,7 @@ export const HomeView: React.FC = () => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.6, ease }}
+                transition={{ duration: 0.6, ease, delay: retardo.current }}
               >
                 <p className="mt-4 font-display text-6xl font-light leading-[0.95] sm:text-8xl">
                   <em>{slide.art.title}</em>
